@@ -1,0 +1,9 @@
+# Layer 1 — safe base (no torch, no nerfstudio)
+Pillow
+huggingface_hub
+einops
+safetensors
+tqdm
+requests
+boto3
+imageio[ffmpeg]

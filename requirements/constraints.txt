@@ -1,0 +1,4 @@
+# Pinned versions — install_stack.py enforces these to prevent pip conflicts.
+torch==2.3.1
+torchvision==0.18.1
+numpy==1.26.1

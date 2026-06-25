@@ -1,0 +1,6 @@
+# Layer 4 — 3DGS training (install after torch; may pull deps — constrained)
+nerfstudio
+gsplat
+mediapy>=1.2.2
+open3d
+tensorboard

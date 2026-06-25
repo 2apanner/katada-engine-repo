@@ -1,0 +1,114 @@
+{
+  "version": "2026-06-25.2",
+  "description": "Katada engine_repo v0.1 — Docker image + Colab S3 bundle",
+  "engine_repo_version": "0.1.1",
+  "delivery": {
+    "docker": {
+      "image": "katada/engine:v0.1",
+      "build": "engines/engine_repo_v0.1/docker/build.sh",
+      "install": "scripts/install_stack.py --mode docker"
+    },
+    "colab": {
+      "bundle_s3_prefix": "projects/{storage_prefix}/pipeline/engine_repo_v0.1",
+      "bootstrap": "scripts/colab_bootstrap.py",
+      "install": "scripts/install_stack.py --mode colab",
+      "auto_publish_on_job_start": true
+    }
+  },
+  "runner": {
+    "module": "katada_engine.run",
+    "min_version": "0.1.1"
+  },
+  "engines": {
+    "katada_vggt_engine": {
+      "repo": "https://github.com/2apanner/katada-vggt-engine.git",
+      "version": "0.4.4-building-trees"
+    },
+    "kat_ppisp": {
+      "repo": "https://github.com/2apanner/kat_ppisp.git",
+      "version": "0.1.4-katada"
+    },
+    "kat_360extractor": {
+      "repo": "https://github.com/2apanner/Kat_360Extractor.git",
+      "version": "3.1.0"
+    }
+  },
+  "preprocessing": {
+    "360extractor": {
+      "repo": "https://github.com/2apanner/Kat_360Extractor.git",
+      "branch": "main",
+      "enabled": true,
+      "env_root": "KATADA_360EXTRACTOR_ROOT"
+    }
+  },
+  "connection_tuning": {
+    "pipeline_tuning": "Flat UI values (audit copy)",
+    "extract_360": "Kat_360Extractor: keyframes, blur, FOV, views, interval, resolution, remove_operators",
+    "vggt": "inference_resolution, use_bundle_adjustment, building_focus, mask_trees, batch_size",
+    "reconstruction": "train_iters, ppisp_controller_activation_ratio"
+  },
+  "defect_detection": {
+    "yolov8": {
+      "weights": "yolov8n.pt",
+      "confidence": 0.35,
+      "iou": 0.45
+    },
+    "crack_model": {
+      "weights_url": "",
+      "confidence": 0.4,
+      "enabled": false
+    }
+  },
+  "training": {
+    "method": "splatfacto",
+    "package": "nerfstudio"
+  },
+  "profiles": {
+    "preview": {
+      "gpu": "T4",
+      "quality_tier": "fast",
+      "colab_runtime_template": "katada-preview",
+      "extract_360": {
+        "max_keyframes": 120,
+        "blur_threshold": 80.0,
+        "remove_operators": false
+      },
+      "defect_detection": {
+        "enabled": true,
+        "stride": 2
+      }
+    },
+    "production": {
+      "gpu": "A100",
+      "quality_tier": "balanced",
+      "colab_runtime_template": "katada-production",
+      "extract_360": {
+        "max_keyframes": 250,
+        "blur_threshold": 100.0,
+        "remove_operators": false
+      },
+      "defect_detection": {
+        "enabled": true,
+        "stride": 1
+      }
+    },
+    "hero": {
+      "gpu": "A100-80GB",
+      "quality_tier": "full",
+      "colab_runtime_template": "katada-hero",
+      "extract_360": {
+        "max_keyframes": 400,
+        "blur_threshold": 100.0,
+        "remove_operators": false
+      },
+      "defect_detection": {
+        "enabled": true,
+        "stride": 1
+      }
+    }
+  },
+  "golden_shots": [
+    "pilot-sg-drone-360",
+    "pilot-building-360"
+  ]
+}

@@ -1,0 +1,2 @@
+# Layer 6 — defect detection + extras (after train stack)
+ultralytics

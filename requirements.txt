@@ -1,0 +1,4 @@
+# Deprecated — use requirements/*.txt via scripts/install_stack.py
+# Kept for reference only.
+
+-r requirements/01-base.txt
